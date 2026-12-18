@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { NextRequest } from "next/server";
 
 export function proxy(request:NextRequest){
-    const host = request.headers.get ('host')?.toLowerCase() ?? "";
+    const host = request.headers.get('host')?.toLowerCase() ?? "";
     const url= request.nextUrl;
     const pathName = url.pathname;
     console.log("Host :",host);
@@ -11,7 +11,8 @@ export function proxy(request:NextRequest){
     // console.log("Path Name :",pathName);
     // const isAdminHost = host.includes("admin.new-job.mostafax494.workers.dev")
 
-    const isAdminHost = host === "admin.localhost:3001";
+    // const isAdminHost = host === "admin.localhost:3001";
+    const isAdminHost = ["admin.localhost:3001", "dev-admin.localhost:3001"].includes(host);
     if(isAdminHost && 
         !pathName.includes("/dashboard")
         // !pathName.includes("/users") &&
@@ -25,9 +26,11 @@ export function proxy(request:NextRequest){
     // const isMainDomin = host.includes("new-job.mostafax494.workers.dev") 
 
     // const isMainDomin = host === "localhost:3001"; 
-    // if(isMainDomin && pathName.includes("/dashboard")){
-    //     return NextResponse.redirect(new URL('/',request.url))
-    // }
+    const isMainDomain = ["localhost:3001", "dev.localhost:3001"].includes(host);
+
+    if(isMainDomain && pathName.includes("/dashboard")){
+        return NextResponse.redirect(new URL('/',request.url))
+    }
     return NextResponse.next()
 }
 
