@@ -24,10 +24,10 @@ export function proxy(request:NextRequest){
     }
     // const isMainDomin = host.includes("new-job.mostafax494.workers.dev") 
 
-    const isMainDomin = host === "localhost:3001"; 
-    if(isMainDomin && pathName.includes("/dashboard")){
-        return NextResponse.redirect(new URL('/',request.url))
-    }
+    // const isMainDomin = host === "localhost:3001"; 
+    // if(isMainDomin && pathName.includes("/dashboard")){
+    //     return NextResponse.redirect(new URL('/',request.url))
+    // }
     return NextResponse.next()
 }
 
@@ -35,5 +35,5 @@ export const config = {
     // matcher:'/amazing-jobs/:path*',
     // matcher:['/amazing-jobs/:path*', '/jobs/:path*' , '/dashboard/:path*']
     // matcher:"/:path*"
-    matcher:['/((?!api/ |_next/static|_next/image|.*\\.png$|sw\\.js|favicon\\.ico).*)']
+    matcher:['/((?!api/ |_next/static|_next/image|.*\\.png$|.*\\.svg$|sw\\.js|favicon\\.ico).*)']
 }

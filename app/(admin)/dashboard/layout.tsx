@@ -1,26 +1,26 @@
-import GlassBackground from "@/components/ui/glass-background";
+import GlassCard from "@/components/ui/glass-card";
 import Sidebar from "@/components/ui/sidebar";
 
 export default function AdminLayout({ children } : {children:React.ReactNode}) {
   return (
-    <GlassBackground>
-    <div className="min-h-dvh flex 
+    <div className="h-dvh flex 
+    overflow-hidden
     bg-white/10
       backdrop-blur-xl
       border border-white/20
       shadow-lg"
       >
-      <Sidebar />
+      <GlassCard className={"h-full overflow-y-auto overflow-x-hidden shrink-0 rounded-none p-2"}>
+        <Sidebar />
+        </GlassCard>
 
-      <div className="">
-        {/* <AdminHeader /> */}
-        <main className="pr-4 pt-4 pb-4 flex min-h-full">
-           <div className="bg-background rounded-2xl w-[80vw]"> 
+      <div className="flex-1 h-full overflow-y-auto">
+        <main className="flex min-h-full">
+           <div className="w-full"> 
           {children}
           </div>
         </main>
       </div>
     </div>
-      </GlassBackground>
   );
 }
