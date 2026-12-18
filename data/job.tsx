@@ -6,7 +6,7 @@ export const jobsList:Job[] = [
     companyName:"NeruralTech Labs",
     location:"San Francisco, CA",
     minSalary:180000,
-    maxSalary:240000,
+    maxSalary:2400000,
     workType:"Full-time",
     score:10,
     skills:["Python","PyTorch","LLMs","MLOps"],
