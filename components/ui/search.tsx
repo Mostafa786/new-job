@@ -8,7 +8,7 @@ export default function SearchComponent({items,setItems,isAdmin}:{items:string, 
     return(<>
         {!isAdmin && <GlassCard className={"flex gap-3 mb-5 p-3 flex-wrap"}>
             <Search></Search>
-            <input value={items} onChange={(e)=>setItems(e.target.value)} className="flex-1 focus:outline-none focus:ring-0 body-text" type="text" placeholder="Search jobs"/>
+            <input value={items} onChange={(e)=>setItems(e.target.value)} className="flex-1 focus:outline-none focus:ring-0 body-text" type="text" placeholder="Search job title"/>
         </GlassCard>
         }
 
