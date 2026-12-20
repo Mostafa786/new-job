@@ -1,9 +1,11 @@
 "use client"
 
-import { Dispatch, SetStateAction, useState } from "react";
+import { Dispatch, SetStateAction, useActionState, useState } from "react";
 import { Button } from "./button";
 import { Input } from "./input";
 import { Select, SelectContent, SelectGroup, SelectItem, SelectLabel, SelectTrigger, SelectValue } from "./select";
+import { CreateJobActions, CreateJobState } from "@/app/actions/jobs/job.action";
+import { TextArea } from "./textArea";
 const items = [
   { label: "Full-time", value: "fullTime" },
   { label: "Part-time", value: "partTime" },
@@ -40,11 +42,8 @@ export default function CreateJobForm({
   benfits:[]
   }
 }:{formDetails?: JobFormDetails}){
-
-const [jobTitle,setJobTitle] = useState(formDetails.title);
-const [companyName,setCompanyName] = useState(formDetails.companyName);
-const [location,setLocation] = useState(formDetails.location);
-
+let About = "";
+const [state,formAction,isPending] = useActionState<CreateJobState , FormData>(CreateJobActions,undefined);
 const [minimumSalary, setMinimumSalary] = useState((formDetails.minSalary).toString());
 const [maximumSalary, setMaximumSalary] = useState(formDetails.maxSalary.toString());
 
@@ -62,27 +61,26 @@ const [requirements, setRequirements] = useState<string[]>(formDetails.requireme
 const [requirementInput, setRequirementInput] = useState("");
   
   return(
-    <form className="flex flex-col gap-5 mt-8">
+    <form action={formAction} className="flex flex-col gap-5 mt-8">
 
-      <InputFeatures inputValue={jobTitle} setInput={setJobTitle} labelName="Job Title" placeholderName="Senior Product Engineer"/>
-      <InputFeatures inputValue={companyName} setInput={setCompanyName} labelName="Company Name" placeholderName="NeruralTech Labs"/>
-      <InputFeatures inputValue={location} setInput={setLocation} labelName="Location" placeholderName="San Francisco, CA"/>
+      <InputFeatures state={state?.errors?.title?.[0]} name={"title"} labelName="Job Title" placeholderName="Senior Product Engineer"/>
+      <InputFeatures state={state?.errors?.companyName?.[0]} name={"companyName"} labelName="Company Name" placeholderName="NeruralTech Labs"/>
+      <InputFeatures state={state?.errors?.location?.[0]} name={"location"} labelName="Location" placeholderName="San Francisco, CA"/>
 
 
       <div className="flex gap-3">
-        <SalaryInput salary={minimumSalary} setSalary={setMinimumSalary} placeHolderName="10,000"/>
-        <SalaryInput salary={maximumSalary} setSalary={setMaximumSalary} placeHolderName="50,000"/>
+        <SalaryInput error={state?.errors?.minSalary?.[0]} salary={minimumSalary} name={"minSalary"} setSalary={setMinimumSalary} placeHolderName="10,000"/>
+        <SalaryInput error={state?.errors?.maxSalary?.[0]} salary={maximumSalary} name={"maxSalary"} setSalary={setMaximumSalary} placeHolderName="50,000"/>
       </div>
 
 
       <div className="flex flex-col gap-2">
         <label htmlFor="Job Type" className="body-text text-gray-400">Job Type</label>
-        <Select items={items} 
+        <Select items={items} name="workType"
           value={jobType} 
           onValueChange={setJobType}
-          // defaultValue={""}
           >
-          <SelectTrigger className={"w-full py-6"}>
+          <SelectTrigger className={`w-full py-6 ${state?.errors?.workType?.[0] && "border-red-500"}`}>
             <SelectValue placeholder="Select Job Type" />
           </SelectTrigger>
           <SelectContent alignItemWithTrigger={false}>
@@ -95,37 +93,40 @@ const [requirementInput, setRequirementInput] = useState("");
             </SelectGroup>
           </SelectContent>
       </Select>
+      {state?.errors?.workType?.[0] && <p className="text-red-500 text-sm">{state?.errors?.workType?.[0]}</p>}
       </div>
 
-
+{/* 
       <div className="flex flex-col gap-2">
         <label htmlFor="JobDetails" className="body-text text-gray-400">Job Details</label>
-        <textarea
+        <textarea name="about"
         onChange={(e)=>{setAbout(e.target.value)}}
         value={about}
           id="JobDetails"
           placeholder="Write Job Details..."
           className=" min-h-30 resize-none rounded-lg p-2 bg-white/5 border-white/10 outline-none focus-visible:border-primary focus-visible:ring-1 placeholder:text-sm focus-visible:ring-primary"
         />
-      </div>
+      </div> */}
+      <TextArea label="Job Details" name="about" value={About} onChange={(e)=>{About = e.target.value}} placeholder="Write Job Details..." error={state?.errors?.about?.[0]}/>
 
-      <MultiFeatures title="Skills" listOfValues={skills} value={skillInput} setListOfValues={setSkills} setValue={setSkillInput} />
-      <MultiFeatures title="Requirements" listOfValues={requirements} value={requirementInput} setListOfValues={setRequirements} setValue={setRequirementInput} />
-      <MultiFeatures title="Benfits" listOfValues={benfits} value={benfitInput} setListOfValues={setBenfits} setValue={setBenfitInput} />
+      <MultiFeatures title="Skills" name={"skills"} errorMessage={state?.errors?.skills?.[0]} listOfValues={skills} value={skillInput} setListOfValues={setSkills} setValue={setSkillInput} />
+      <MultiFeatures title="Requirements" name={"requirements"} errorMessage={state?.errors?.requirements?.[0]} listOfValues={requirements} value={requirementInput} setListOfValues={setRequirements} setValue={setRequirementInput} />
+      <MultiFeatures title="Benfits" name={"benfits"} errorMessage={state?.errors?.benfits?.[0]} listOfValues={benfits} value={benfitInput} setListOfValues={setBenfits} setValue={setBenfitInput} />
 
-      <Button size="lg" className="w-full h-12 cursor-pointer">Save</Button>
+      <Button type={"submit"} size="lg" className="w-full h-12 cursor-pointer">Save</Button>
     </form>
   );
 }
-const InputFeatures = ({labelName , placeholderName , inputValue ,setInput}:{labelName:string, placeholderName:string, inputValue:string, setInput:Dispatch<SetStateAction<string>>})=>{
+
+const InputFeatures = ({labelName , name , placeholderName , state}:{labelName:string, name:string, placeholderName:string, state:string | undefined})=>{
   return(
         <div className="flex flex-col gap-2">
         <label htmlFor={labelName.replaceAll(""," ")} className="body-text text-gray-400">{labelName}</label>
-        <Input id={labelName.replaceAll(""," ")} type="text" onChange={(e)=>{setInput(e.target.value);}} value={inputValue} placeholder={placeholderName} className="h-12 bg-white/5 border-white/10" />
+        <Input id={labelName.replaceAll(""," ")} error={state} name={name} type="text" placeholder={placeholderName} className="h-12 bg-white/5 border-white/10" />
         </div>
   );
 }
-const SalaryInput = ({salary,setSalary,placeHolderName}:{salary:string,setSalary:Dispatch<SetStateAction<string>>,placeHolderName:string})=>{
+const SalaryInput = ({salary,setSalary,placeHolderName,name,error}:{error:string|undefined,salary:string,setSalary:Dispatch<SetStateAction<string>>,placeHolderName:string,name:string})=>{
       const handleChange = (value: string) => {
       // Allow digits only
       const digits = value.replace(/[^0-9]/g, "");
@@ -140,7 +141,7 @@ const SalaryInput = ({salary,setSalary,placeHolderName}:{salary:string,setSalary
   return(
       <div className="flex flex-col gap-2">
       <label htmlFor="MinimumSalary" className="body-text text-gray-400">Minmum Salary</label>
-      <Input id="MinimumSalary"
+      <Input id="MinimumSalary" name={name}
       type="text"
       inputMode="numeric"
       placeholder={placeHolderName}
@@ -152,10 +153,11 @@ const SalaryInput = ({salary,setSalary,placeHolderName}:{salary:string,setSalary
         }
       }}
       className="h-12 bg-white/5 border-white/10 [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none [appearance:textfield]" />
+      {error && <p className="text-red-500 text-sm mt-2">{error}</p>}
       </div>
   );
 }
-const MultiFeatures = ({title,listOfValues,setListOfValues,value,setValue}:{title:string,listOfValues:string[],value:string,setListOfValues:Dispatch<SetStateAction<string[]>>,setValue:Dispatch<SetStateAction<string>>})=>{
+const MultiFeatures = ({title,name,errorMessage,listOfValues,setListOfValues,value,setValue}:{title:string,name:string,errorMessage:string | undefined,listOfValues:string[],value:string,setListOfValues:Dispatch<SetStateAction<string[]>>,setValue:Dispatch<SetStateAction<string>>})=>{
 const addSkill = () => {
   const skill = value.trim();
 
@@ -171,6 +173,11 @@ const removeSkill = (skill: string) => {
 };
   return(
     <div>
+  <input
+  type="hidden"
+  name={name}
+  value={JSON.stringify(listOfValues)}
+/>
   <div className="flex flex-col gap-2">
     <label htmlFor={title} className="body-text text-gray-400">{title}</label>
 <div className="flex gap-2 items-center">
@@ -179,6 +186,7 @@ const removeSkill = (skill: string) => {
     value={value}
     className="h-12 bg-white/5 border-white/10"
     onChange={(e) => setValue(e.target.value)}
+    error={errorMessage}
   />
 
   <Button variant={"link"} onClick={addSkill}>
