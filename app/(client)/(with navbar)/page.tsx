@@ -9,6 +9,12 @@ import { jobsList } from "@/data/job";
 
 
 export default function Home() {
+    // can import server here if we work on a simple form 
+  //   async function createPost(formData: FormData) {
+  //   'use server'
+  //   // ...
+  // }
+
     const jobsfourList = jobsList.slice(0,4)
   return (
     <>

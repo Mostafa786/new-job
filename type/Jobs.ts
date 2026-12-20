@@ -1,5 +1,3 @@
-// import { Interface } from "readline";
-
 export interface Job {
     id:number;
     title:string;
@@ -9,11 +7,11 @@ export interface Job {
     maxSalary:number,
     workType:string,
     score:number,
-    skills:string[];
     remainTime: string;
     jobType: string
     salary: string;
-  about:string;
-  requirements: string[];
-  benfits:string[];
+    about:string;
+    skills:string[];
+    requirements: string[];
+    benfits:string[];
 }
