@@ -4,7 +4,7 @@ import { CreateJob, DeleteJob, EditJob, GetJobs } from "@/services/jobs/job.serv
 import { Job } from "@/type";
 import { createJobInput} from "@/services/jobs/job.validation";
 import { redirect } from "next/navigation";
-import { revalidatePath, revalidateTag, updateTag } from "next/cache";
+import { revalidatePath, updateTag } from "next/cache";
 // export async function testActions(input:string) {
     //     // console.log(formData);
     // console.log("createPost1");
@@ -47,7 +47,6 @@ const data : createJobInput = {
   requirements: JSON.parse(raw.requirements as unknown as string),
   benfits: JSON.parse(raw.benfits as unknown as string),
 };
-revalidateTag("jobs", "max");
     const result = await CreateJob(data);
     if (!result.success){
         return {
@@ -55,6 +54,7 @@ revalidateTag("jobs", "max");
             "values":result.values
         };
     }
+    updateTag("jobs");
     redirect(`/dashboard/jobs`);
     // revalidatePath("/dashboard/jobs","layout")
 
@@ -74,7 +74,6 @@ const data : Job = {
   requirements: JSON.parse(raw.requirements as unknown as string),
   benfits: JSON.parse(raw.benfits as unknown as string),
 };
-revalidateTag("jobs", "max");
     const result = await EditJob(data,id);
     if (!result.success){
         return {
@@ -82,11 +81,14 @@ revalidateTag("jobs", "max");
             "values":result.values
         };
     }
+    updateTag("jobs");
     redirect(`/dashboard/jobs`);
 }
 
 export async function DeleteJobAction(id: string) {
-    return await DeleteJob(id);
+    const result = await DeleteJob(id);
+    updateTag("jobs");
+    return result
 }
 
 export async function GetNextJobsAction(cursor: string) {
