@@ -4,7 +4,7 @@ import { CreateJob, DeleteJob, EditJob, GetJobs } from "@/services/jobs/job.serv
 import { Job } from "@/type";
 import { createJobInput} from "@/services/jobs/job.validation";
 import { redirect } from "next/navigation";
-import { revalidatePath, updateTag } from "next/cache";
+import { revalidatePath, revalidateTag, updateTag } from "next/cache";
 // export async function testActions(input:string) {
     //     // console.log(formData);
     // console.log("createPost1");
@@ -54,7 +54,7 @@ const data : createJobInput = {
             "values":result.values
         };
     }
-    updateTag("jobs");
+    revalidateTag("jobs", "max");
     redirect(`/dashboard/jobs`);
     // revalidatePath("/dashboard/jobs","layout")
 
@@ -81,7 +81,7 @@ const data : Job = {
             "values":result.values
         };
     }
-    updateTag("jobs");
+    revalidateTag("jobs", "max");
     redirect(`/dashboard/jobs`);
 }
 
