@@ -47,6 +47,7 @@ const data : createJobInput = {
   requirements: JSON.parse(raw.requirements as unknown as string),
   benfits: JSON.parse(raw.benfits as unknown as string),
 };
+revalidateTag("jobs", "max");
     const result = await CreateJob(data);
     if (!result.success){
         return {
@@ -54,7 +55,6 @@ const data : createJobInput = {
             "values":result.values
         };
     }
-    revalidateTag("jobs", "max");
     redirect(`/dashboard/jobs`);
     // revalidatePath("/dashboard/jobs","layout")
 
@@ -74,6 +74,7 @@ const data : Job = {
   requirements: JSON.parse(raw.requirements as unknown as string),
   benfits: JSON.parse(raw.benfits as unknown as string),
 };
+revalidateTag("jobs", "max");
     const result = await EditJob(data,id);
     if (!result.success){
         return {
@@ -81,7 +82,6 @@ const data : Job = {
             "values":result.values
         };
     }
-    revalidateTag("jobs", "max");
     redirect(`/dashboard/jobs`);
 }
 
