@@ -12,7 +12,7 @@ import { Suspense } from "react";
 // import { Suspense } from "react";
 
 export default async function JobsPage(){
-    const result = await GetJobs();
+    const result = await GetJobs(10);
     if(!result.success){
         return(<div>Error Loading Jobs</div>);
     }
