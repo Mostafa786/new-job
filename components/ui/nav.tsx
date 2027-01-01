@@ -10,7 +10,7 @@ export default async function Nav(){
     async function handleLogout() {
       'use server'
       if(!session){
-        redirect("login");
+        redirect("/login");
       }
       console.log("\n\n========== SignOut ==========\n\n");
       await signOut({
