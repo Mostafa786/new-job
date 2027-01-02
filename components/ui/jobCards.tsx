@@ -25,6 +25,7 @@ const {search, setSearch, radio, setRadio, jobs, titles, removeJob, loadMore, ha
     if(result.success){removeJob(id)}
       })
     }
+    
     const observerRef = useRef<HTMLDivElement>(null);
 
 useEffect(() => {

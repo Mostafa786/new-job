@@ -1,7 +1,9 @@
 import { NextResponse } from "next/server";
 import { NextRequest } from "next/server";
+import { auth } from "./auth";
 
-export function proxy(request:NextRequest){
+export async function proxy(request:NextRequest){
+    const session = await auth();
     const host = request.headers.get('host')?.toLowerCase() ?? "";
     const url= request.nextUrl;
     const pathName = url.pathname;
@@ -27,9 +29,11 @@ export function proxy(request:NextRequest){
     // const isMainDomin = host.includes("new-job.mostafax494.workers.dev") 
 
     // const isMainDomin = host === "localhost:3001"; 
-    const isMainDomain = ["localhost:3001", "dev.localhost:3001"].includes(host);
+    // const isMainDomain = ["new-job-seven.vercel.app", "dev.new-job-seven.vercel.app"].includes(host);
+    const isMainDomain = ["localhost:3000"].includes(host);
 
-    if(isMainDomain && pathName.includes("/dashboard")){
+
+    if(isMainDomain && pathName.includes("/dashboard") && session?.user.role !== "ADMIN"){
         return NextResponse.redirect(new URL('/',request.url))
     }
     return NextResponse.next()
