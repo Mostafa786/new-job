@@ -24,7 +24,7 @@ import { NextResponse } from "next/server";
 //     return Response.json({message:"TEST SUCCESSFULLY"});
 // }
 
-export async function GET(){
-    const result = await seedJobs();
-    return NextResponse.json(result);
-}
+// export async function GET(){
+//     const result = await seedJobs();
+//     return NextResponse.json(result);
+// }
