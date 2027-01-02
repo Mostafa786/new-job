@@ -73,8 +73,8 @@ export default function JobProvider({
 
     const titles = [
         "All",
-        "Full-time",
-        "Part-time",
+        "Full-Time",
+        "Part-Time",
         "Remote",
         "Contract"
     ];
