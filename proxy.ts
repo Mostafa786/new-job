@@ -30,7 +30,7 @@ export async function proxy(request:NextRequest){
 
     // const isMainDomin = host === "localhost:3001"; 
     // const isMainDomain = ["new-job-seven.vercel.app", "dev.new-job-seven.vercel.app"].includes(host);
-    const isMainDomain = ["localhost:3000"].includes(host);
+    const isMainDomain = ["new-job-seven.vercel.app"].includes(host);
 
 
     if(isMainDomain && pathName.includes("/dashboard") && session?.user.role !== "ADMIN"){
